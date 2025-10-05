@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEEKING FORGIVENESS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .homepage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: url('bk.png') center/cover no-repeat;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .homepage button {
+      margin-top: 30px;
+      padding: 20px 50px;
+      font-size: 26px;
+      font-weight: bold;
+      background-color: #007B83;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: pulse 1.5s infinite;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 10px rgba(0,123,131,0.5);}
+      50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(0,123,131,0.7);}
+      100% { transform: scale(1); box-shadow: 0 0 10px rgba(0,123,131,0.5);}
+    }
+
+    .homepage button:hover {
+      background-color: #005f63;
+      transform: scale(1.15);
+    }
+
+    .main {
+      display: none;
+      height: 100vh;
+      grid-template-columns: 1fr 2fr;
+      transition: all 0.5s ease-in-out;
+    }
+
+    .panel {
+      padding: 30px;
+      overflow-y: auto;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .left-panel {
+      background-color: rgba(180, 180, 255, 0.85);
+      border-right: 3px solid #ccc;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .right-panel {
+      background-color: rgba(200, 180, 255, 0.85);
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 18px 40px;
+      background-color: #007B83;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: buttonPulse 2s infinite;
+    }
+
+    .button:hover {
+      background-color: #005f63;
+      transform: scale(1.1);
+    }
+
+    @keyframes buttonPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    h2 {
+      color: #004d4d;
+      font-size: 26px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .quiz {
+      margin-top: 30px;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      background: #f0fafa;
+      border-radius: 10px;
+      padding: 10px 15px;
+    }
+
+    label {
+      display: block;
+      margin-left: 20px;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 22px;
+      color: #007B83;
+      text-align: center;
+      position: relative;
+    }
+
+    .congrats {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ff4500;
+      text-align: center;
+      animation: confetti 2s ease-in-out forwards;
+    }
+
+    @keyframes confetti {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 0;}
+      50% { transform: translateY(0px) rotate(15deg); opacity: 1;}
+      100% { transform: translateY(-10px) rotate(-10deg); opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="homepage" id="homepage">
+    <button onclick="startReading()">READ</button>
+  </div>
+
+  <div class="main" id="main">
+    <div class="panel left-panel" id="leftPanel">
+      <h2>Hadith</h2>
+      <p>
+        1️⃣ The Prophet ﷺ said: “Every son of Adam commits sin, and the best of those who commit sin are those who repent.” [Tirmidhi]<br><br>
+        2️⃣ The Prophet ﷺ said: “Have taqwa of Allah wherever you are, and follow up a bad deed with a good deed which will wipe it out.” [Tirmidhi]
+      </p>
+    </div>
+
+    <div class="panel right-panel" id="rightPanel">
+      <h2>SEEKING FORGIVENESS</h2>
+      <p id="storyText">
+        “Ahmed, did you finish your homework?” his mother called from the kitchen.<br><br>
+        “Yes, Mama!” Ahmed replied, running down the hallway.<br><br>
+        “Good! And did you tidy up the living room?”<br><br>
+        “Yes!” he said with a proud smile.<br><br>
+        Ahmed had always been known for telling the truth. People trusted him, and his honesty was admired.<br><br>
+        One day, while helping at home, he accidentally knocked over a vase. It shattered into pieces. He froze. “Oh no… Mama will be upset,” he whispered. He went to his mother and said softly, “Mama… I broke the vase. I’m sorry.”<br><br>
+        His mother looked surprised but smiled gently. “Thank you for telling me the truth, Ahmed. That was the right thing to do.”<br><br>
+        Later that day, Ahmed found a wallet on the street. He opened it and saw it belonged to the shopkeeper down the road — it was full of money. He thought, “Nobody saw me. I could take it and replace my broken controller.” Then he paused. “No… if no one sees me, Allah sees me, and that is enough.” He went to the shopkeeper and said. “Excuse me, sir, I found this. It’s yours, right?”<br><br>
+        The shopkeeper’s eyes widened. “Oh! Thank you, Ahmed! You are an honest young man.”<br><br>
+        One day, at school, Ahmed accidentally knocked over a can of paint in the library. The bright red paint spread across the new carpet. “SubhanAllah,” he whispered, panicking. He quickly gathered his books and left. Later, the librarian asked Ahmed, “Ahmed, did you see who spilled the paint?” Fear filled him. “No, sir,” he said quietly. The librarian nodded — everyone knew Ahmed never lied.<br><br>
+        But guilt grew heavy in his heart. During lunch, Hasan noticed, “Ahmed, you’re not eating. Are you okay?”<br><br>
+        “I feel… strange,” Ahmed muttered.<br><br>
+        Amirah leaned over. “Did something happen?”<br><br>
+        Ahmed took a deep breath. “I… I lied about the paint. I didn’t mean to, but I was scared.”<br><br>
+        Hasan frowned. “You should tell the truth, Ahmed. You always do.”<br><br>
+        “I will,” Ahmed said, tears welling up. He went to the librarian, confessed, and apologized. The librarian forgave him and thanked him for being honest.<br><br>
+        But at home, Ahmed still felt sad. His mother noticed. “Ahmed, what’s wrong?”<br><br>
+        He burst into tears. “Mama… I lied at school. I later told the truth, but I still feel terrible.”<br><br>
+        His mother looked surprised but gently said, “Ahmed, I’m disappointed you lied, but I’m also proud you came clean. Lying is wrong, my dear, but repentance wipes it away.”<br><br>
+        She hugged him. “Ahmed, every son of Adam commits sin, but the best of those who commit sin are those who repent. You came clean, and that shows sincerity.”<br><br>
+        Papa added, “And remember, follow up a bad deed with a good one — it wipes it out. Allah will forgive you, Insha’Allah.”<br><br>
+        Ahmed sniffled. “Really, Papa?”<br><br>
+        “Yes,” Mama said. “Honesty and repentance are blessings. You acted bravely.”<br><br>
+        Ahmed smiled softly. “Alhamdulillah. I feel better now. I’ll always try to tell the truth.”<br><br>
+        “That’s my son,” Papa said proudly. “Truthfulness always brings peace.”<br><br>
+        From that day, Ahmed continued to be known for his honesty, always remembering that even if no one knows — Allah knows.
+      </p>
+      <button class="button" onclick="showQuiz()">DONE READING</button>
+    </div>
+  </div>
+
+  <script>
+    const homepage = document.getElementById('homepage');
+    const main = document.getElementById('main');
+    const leftPanel = document.getElementById('leftPanel');
+    const rightPanel = document.getElementById('rightPanel');
+
+    let quizData = [];
+
+    function startReading() {
+      homepage.style.display = 'none';
+      main.style.display = 'grid';
+    }
+
+    function showQuiz() {
+      const storyText = document.getElementById('storyText').innerHTML;
+      leftPanel.innerHTML = `<h2>SEEKING FORGIVENESS</h2><p>${storyText}</p>`;
+
+      quizData = createQuizQuestions();
+
+      const quizHTML = `
+        <h2>Comprehension Quiz</h2>
+        <form id="quizForm" class="quiz">
+          ${quizData.map((item, i) => `
+            <div class="question">
+              <p>${i + 1}. ${item.q}</p>
+              ${item.options.map(opt => `
+                <label><input type="radio" name="q${i}" value="${opt}"> ${opt}</label>
+              `).join('')}
+            </div>
+          `).join('')}
+          <button type="button" class="button" onclick="gradeQuiz()">SUBMIT</button>
+        </form>
+        <div id="result" class="result"></div>
+      `;
+      rightPanel.innerHTML = quizHTML;
+    }
+
+    function createQuizQuestions() {
+      return [
+        { q: "What was Ahmed known for?", options: ["Telling the truth", "Being shy", "Playing tricks"], correct: "Telling the truth" },
+        { q: "What did Ahmed accidentally break at home?", options: ["A vase", "A cup", "A window"], correct: "A vase" },
+        { q: "What did Ahmed find on the street?", options: ["A phone", "A wallet", "A bag"], correct: "A wallet" },
+        { q: "Why did Ahmed decide to return the wallet?", options: ["He was afraid of being caught", "He remembered that Allah sees everything", "Someone saw him"], correct: "He remembered that Allah sees everything" },
+        { q: "What did Ahmed accidentally spill at school?", options: ["Juice", "Ink", "Paint"], correct: "Paint" },
+        { q: "Who forgave Ahmed after he told the truth?", options: ["The librarian", "His teacher", "His friend Hasan"], correct: "The librarian" },
+        { q: "Why did Ahmed feel sad even after being forgiven?", options: ["He lost his book", "He felt Allah might be unhappy with him", "His friends laughed at him"], correct: "He felt Allah might be unhappy with him" },
+        { q: "What did Mama say after he confessed?", options: ["She was proud he came clean", "She scolded him harshly", "She ignored him"], correct: "She was proud he came clean" },
+        { q: "What advice did Papa give?", options: ["Follow up a bad deed with a good one", "Never go to the library again", "Always stay silent"], correct: "Follow up a bad deed with a good one" },
+        { q: "What lesson did Ahmed learn?", options: ["That honesty brings peace", "That lies help sometimes", "That he should keep secrets"], correct: "That honesty brings peace" }
+      ];
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = quizData.length;
+
+      quizData.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value.trim() === q.correct.trim()) {
+          score++;
+        }
+      });
+
+      const result = document.getElementById('result');
+
+      if(score === 10){
+        result.innerHTML = `<span class="congrats">🎉 Congratulations! Perfect Score! 🎉</span>`;
+      } else {
+        result.textContent = `You scored ${score} out of ${total}.`;
+        result.style.color = score >= 7 ? 'green' : 'red';
+      }
+    }
+  </script>
+</body>
+</html>
